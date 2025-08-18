@@ -1,0 +1,147 @@
+@import "tailwindcss";
+/* @config "../tailwind.config.js"; */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+    font-family: "Dana";
+    /* 400 */
+    src: local("Dana"), url(../fonts/Dana/woff2/DanaFaNum-Regular.woff2) format("woff2");
+    display: swap;
+}
+
+@font-face {
+    font-family: "Dana Medium";
+    /* 500 */
+    src: local("Dana Medium"), url(../fonts/Dana/woff2/DanaFaNum-Medium.woff2) format("woff2");
+    display: swap;
+}
+
+@font-face {
+    font-family: "Dana DemiBold";
+    /* 600 */
+    src: local("Dana DemiBold"), url(../fonts/Dana/woff2/DanaFaNum-DemiBold.woff2) format("woff2");
+    display: swap;
+}
+
+@font-face {
+    font-family: "Morabba Light";
+    /* 300 */
+    src: local("Morabba Light"), url(../fonts/Morabba/woff2/Morabba-Light.woff2) format("woff2");
+    display: swap;
+}
+
+@font-face {
+    font-family: "Morabba Medium";
+    /* 500 */
+    src: local("Morabba Medium"), url(../fonts/Morabba/woff2/Morabba-Medium.woff2) format("woff2");
+    display: swap;
+}
+
+@font-face {
+    font-family: "Morabba Bold";
+    /* 700 */
+    src: local("Morabba Bold"), url(../fonts/Morabba/woff2/Morabba-Bold.woff2) format("woff2");
+    display: swap;
+}
+
+@layer utilities {
+    .container {
+        margin-inline: auto;
+        padding-inline: 1rem;
+
+        /* @media (min-width: 640px) {
+      padding-inline: 2rem;
+    } */
+
+
+
+    }
+}
+
+
+@theme {
+
+    /* custom font */
+    --font-Dana: 'Dana';
+    --font-DanaMedium: 'Dana Medium';
+    --font-DanaDemiBold: 'Dana DemiBold';
+    --font-MorabbaLight: 'Morabba Light';
+    --font-MorabbaMedium: 'Morabba Medium';
+    --font-MorabbaBold: 'Morabba Bold';
+
+
+    /* custom screens*/
+    --breakpoint-xs: 30rem;
+    /* @media (width >= 480px) */
+    --breakpoint-sm: 40rem;
+    /* @media (width >= 640px) */
+    --breakpoint-md: 48rem;
+    /* @media (width >= 768px)*/
+    --breakpoint-lg: 64rem;
+    /* @media (width >= 1024px)*/
+    --breakpoint-xl: 80rem;
+    /* @media (width >= 1280px)*/
+
+
+
+
+
+}
+
+@layer components {
+    .headerBgDesctop {
+        background: linear-gradient(rgba(40, 90, 67, 0.9), rgba(40, 90, 67, 0.3)), url("../images/headerBgDesktop.png");
+        background-repeat: no-repeat;
+        background-size: 100%;
+    }
+
+    .headerBgMobile {
+        background: linear-gradient(rgba(40, 90, 67, 0.9), rgba(40, 90, 67, 0.3)), url("../images/headerBgMobile.jpg");
+        background-repeat: no-repeat;
+        background-size: 100%;
+    }
+
+    .offer {
+        @apply relative text-gray-400;
+    }
+
+    .offer::after {
+        content: '';
+        width: 100%;
+        height: 1px;
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        background-color: #EF4444;
+        top: -2px;
+    }
+
+    html.dark .products {
+        background-image: url("../images/products-bg.png");
+
+    }
+
+    .products {
+        background: linear-gradient(rgba(40, 90, 67, 0.9), rgba(40, 90, 67, 0.3));
+        background-repeat: no-repeat;
+        background-size: 100%;
+
+    }
+
+    .overlay {
+        @apply md:hidden invisible opacity-0 fixed inset-0 w-full h-full bg-black/40 z-10 transition-all;
+    }
+
+    .overlay--visible {
+        visibility: visible !important;
+        opacity: 1 !important;
+
+    }
+
+    .nave_menuItem_header_active {
+        @apply bg-emerald-300/20 text-emerald-500 pr-0 h-10 rounded-md;
+    }
+
+
+}
